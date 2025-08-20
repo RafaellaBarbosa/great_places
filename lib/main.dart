@@ -14,10 +14,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (ctx) => GreatPlaces(),
+    return MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => GreatPlaces())],
       child: MaterialApp(
         title: 'Great Places',
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSwatch().copyWith(
             primary: Colors.indigo,

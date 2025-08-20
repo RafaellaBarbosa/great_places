@@ -20,11 +20,16 @@ class PlacesListScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Consumer<GreatPlaces>(
-        child: const Center(child: Text('Nenhum local cadastrado!')),
-        builder: (ctx, greatPlaces, ch) => greatPlaces.itemsCount == 0
-            ? ch!
-            : ListView.builder(
+      body: FutureBuilder(
+        future: Provider.of<GreatPlaces>(context, listen: false).loadPlaces(),
+        builder: (context, snapshot) {
+          return Consumer<GreatPlaces>(
+            child: const Center(child: Text('Nenhum local cadastrado')),
+            builder: (context, greatPlaces, child) {
+              if (greatPlaces.itemsCount == 0) {
+                return child!;
+              }
+              return ListView.builder(
                 itemCount: greatPlaces.itemsCount,
                 itemBuilder: (ctx, i) => ListTile(
                   leading: CircleAvatar(
@@ -33,9 +38,21 @@ class PlacesListScreen extends StatelessWidget {
                     ),
                   ),
                   title: Text(greatPlaces.itemByIndex(i).title),
-                  onTap: () {},
+                  subtitle: Text(
+                    greatPlaces.itemByIndex(i).location.address ??
+                        'Sem endereço',
+                  ),
+                  // onTap: () {
+                  //   Navigator.of(context).pushNamed(
+                  //     AppRoutes.placeDetail,
+                  //     arguments: greatPlaces.itemByIndex(i),
+                  //   );
+                  // },
                 ),
-              ),
+              );
+            },
+          );
+        },
       ),
     );
   }
