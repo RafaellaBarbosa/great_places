@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 
-const googleApiKey = 'AIzaSyA28g8n4ukONZq6MtsMZnc9siDICASvD_0';
+const googleApiKey = 'API_KEY_HERE';
 
 class LocationUtil {
   static String generateLocationPreviewImage({

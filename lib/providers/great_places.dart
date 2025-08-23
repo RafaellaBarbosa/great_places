@@ -41,11 +41,7 @@ class GreatPlaces with ChangeNotifier {
     return _items[index];
   }
 
-  Future<void> addPlace(
-    String title,
-    File image,
-    LatLng position,
-  ) async {
+  Future<void> addPlace(String title, File image, LatLng position) async {
     String address = await LocationUtil.getAddressFrom(position);
 
     final newPlace = Place(
